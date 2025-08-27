@@ -6,8 +6,17 @@ body {
   font-family: "Cairo", sans-serif !important;
   color: #000;
   font-weight: bold;
-  background-color: #dcdcdc;
+  background-color: #f8f9fa; /* Lighter neutral background */
   transition: background-color 0.3s ease;
+}
+
+/* Fix: Content Area Styling */
+.layout-main-section {
+  background: #fff; /* white content card */
+  border-radius: 10px;
+  padding: 20px;
+  min-height: 70vh; /* ensures stable height */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 /* Chart Container Overrides */
@@ -255,7 +264,6 @@ input {
 .fade-in {
   animation: fadeIn var(--transition-speed) ease-in;
 }
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -274,7 +282,6 @@ input {
   .layout-side-section.show-sidebar {
     transform: translateX(0);
   }
-  /* Disable transitions on the chart container to stabilize layout updates on mobile */
   .chart-container {
     transition: none;
   }
@@ -282,64 +289,56 @@ input {
 
 /* Header Styling for Datatables */
 .datatable .dt-header .dt-cell--header .dt-cell__content {
-  font-weight: bold; /* Extra bold for headers */
-  font-size: calc(
-    var(--dt-font-size) + 2px
-  ); /* Slightly larger font for visibility */
-  background-color: #eaeaea; /* Soft header background */
-  border: 2px solid #000; /* Bold black border for emphasis */
-  text-align: center; /* Center-align header text */
-  padding: var(--dt-spacer-2); /* Consistent padding */
+  font-weight: bold;
+  font-size: calc(var(--dt-font-size) + 2px);
+  background-color: #eaeaea;
+  border: 2px solid #000;
+  text-align: center;
+  padding: var(--dt-spacer-2);
 }
 
 /* Content Cells Styling */
 .datatable .dt-row .dt-cell .dt-cell__content {
-  font-weight: 600; /* Semi-bold for content */
-  font-size: var(--dt-font-size); /* Standard font size */
-  border: 1px solid #000; /* Black border for all cells */
-  text-align: left; /* Left-align for readability */
-  padding: var(--dt-spacer-2); /* Standard padding */
-  white-space: nowrap; /* Prevent text wrapping */
-  overflow: hidden; /* Hide overflow text */
-  text-overflow: ellipsis; /* Ellipsis for truncated text */
+  font-weight: 600;
+  font-size: var(--dt-font-size);
+  border: 1px solid #000;
+  text-align: left;
+  padding: var(--dt-spacer-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Table Row Styling */
 .datatable .dt-row {
-  background-color: #fdfdfd; /* Light background for rows */
-  border: 1px solid #ddd; /* Light border between rows */
+  background-color: #fdfdfd;
+  border: 1px solid #ddd;
 }
-
-/* Alternate Row Shading for Better Readability */
 .datatable .dt-row:nth-child(even) {
-  background-color: #f9f9f9; /* Slightly darker background for alternate rows */
+  background-color: #f9f9f9;
 }
 
 /* Global Table Adjustments */
 .datatable {
-  border-collapse: collapse; /* Collapse table borders */
-  width: 100%; /* Full width */
+  border-collapse: collapse;
+  width: 100%;
 }
-
-/* Bold and Visible Borders for the Entire Table */
 .datatable,
 .datatable * {
-  box-sizing: border-box; /* Consistent box sizing */
+  box-sizing: border-box;
 }
-
 .datatable th,
 .datatable td {
-  padding: var(--dt-spacer-2); /* Standard padding for cells */
-  border: 2px solid #000; /* Bold black borders */
-  text-align: center; /* Center-align text in all cells */
+  padding: var(--dt-spacer-2);
+  border: 2px solid #000;
+  text-align: center;
 }
 
 /* Scrollbar Adjustments */
 * {
-  scrollbar-width: thin; /* Thin scrollbar */
-  scrollbar-color: #dcdcdc #f3f3f3; /* Custom scrollbar colors */
+  scrollbar-width: thin;
+  scrollbar-color: #dcdcdc #f3f3f3;
 }
-/* fix scrollbar styles */
 @media (max-width: 768px) {
   .layout-side-section {
     transform: none !important;
@@ -347,19 +346,16 @@ input {
   }
 }
 
-/* add language style */
-
+/* Language Dropdown */
 .navbar-language-dropdown .dropdown-menu {
   min-width: 100px;
   left: -20px;
 }
-
 .navbar-language-dropdown .dropdown-menu a {
   padding: 8px 15px;
   display: block;
   text-decoration: none;
 }
-
 .navbar-language-dropdown .dropdown-menu a:hover {
   background-color: #f5f7fa;
 }
